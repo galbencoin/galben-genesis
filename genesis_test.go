@@ -22,8 +22,12 @@ func TestOriginalGenesis(t *testing.T) {
 		t.Fatal(err)
 	}
 	raw, err := b.MarshalBinary()
-	if err != nil || len(raw) != 7972 {
+	if err != nil {
 		t.Fatal(err)
+	}
+
+	if len(raw) != BlockSize {
+		t.Fatalf("unexpected genesis size: got %d, want %d", len(raw), BlockSize)
 	}
 	cfg, err := protocol.NewTestNetwork(id, b.Hash)
 	if err != nil {
