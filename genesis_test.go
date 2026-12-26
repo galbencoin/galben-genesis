@@ -14,10 +14,10 @@ func TestOriginalGenesis(t *testing.T) {
 		t.Fatal(err)
 	}
 	id := block.ChainID{1}
-	if _, err := CreateGenesisBlock(id, 301, sk); err == nil {
+	if _, err := CreateGenesisBlock(id, block.MinimumBlockInterval+1, sk); err == nil {
 		t.Fatal("unaligned timestamp")
 	}
-	b, err := CreateGenesisBlock(id, 300, sk)
+	b, err := CreateGenesisBlock(id, block.MinimumBlockInterval, sk)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -29,10 +29,7 @@ func TestOriginalGenesis(t *testing.T) {
 	if len(raw) != BlockSize {
 		t.Fatalf("unexpected genesis size: got %d, want %d", len(raw), BlockSize)
 	}
-	cfg, err := protocol.NewTestNetwork(id, b.Hash)
-	if err != nil {
-		t.Fatal(err)
-	}
+	cfg := protocol.NetworkConfig{Mode: protocol.CompiledNetworkMode, ChainID: id, GenesisBlockHash: b.Hash, Consensus: protocol.Consensus{BaseDifficulty: 1000, DifficultyGrowthInterval: 105120}}
 	if _, err := InitializeGenesisState(cfg, nil); err == nil {
 		t.Fatal("missing original")
 	}
