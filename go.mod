@@ -3,22 +3,22 @@ module galben.org/node/internal/genesis
 go 1.27.4
 
 require (
-	galben.org/node/internal/chain v0.0.0-20261226131108-be458831968a // indirect
-	galben.org/node/internal/crypto v0.0.0-20261225221746-7ec201881ac6 // indirect
-	galben.org/node/internal/poas/asr v0.0.0-20261225223926-9b845082b6b0 // indirect
-	galben.org/node/internal/poas/pos v0.0.0-20261225223931-7260b56ef3f8 // indirect
-	galben.org/node/internal/poas/pow v0.0.0-20261225223935-e5cc791ac4d2 // indirect
-	galben.org/node/internal/storage v0.0.0-20261225221746-9b455d61cb7f // indirect
-	galben.org/node/internal/storage/memory v0.0.0-20261226105800-5310f151c85b // indirect
+	galben.org/node/internal/chain v1.0.0 // indirect
+	galben.org/node/internal/crypto v1.0.0 // indirect
+	galben.org/node/internal/poas/asr v1.0.0 // indirect
+	galben.org/node/internal/poas/pos v1.0.0 // indirect
+	galben.org/node/internal/poas/pow v1.0.0 // indirect
+	galben.org/node/internal/storage v1.0.0 // indirect
+	galben.org/node/internal/storage/memory v1.0.0 // indirect
 	github.com/cloudflare/circl v1.6.5 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 )
 
 require (
-	galben.org/node/internal/block v0.0.0-20261226131102-d9315baf7723
-	galben.org/node/internal/identity v0.0.0-20261225223424-ca682a95ada4
-	galben.org/node/internal/monetary v0.0.0-20261225221746-9c14a0357753
-	galben.org/node/internal/protocol v0.0.0-20261225223940-87632089a797
-	galben.org/node/internal/state v0.0.0-20261225224936-7fa865298da7
-	galben.org/node/internal/transaction v0.0.0-20261225224011-4acc7d2fdceb
+	galben.org/node/internal/block v1.0.0
+	galben.org/node/internal/identity v1.0.0
+	galben.org/node/internal/monetary v1.0.0
+	galben.org/node/internal/protocol v1.0.0
+	galben.org/node/internal/state v1.0.0
+	galben.org/node/internal/transaction v1.0.0
 )
