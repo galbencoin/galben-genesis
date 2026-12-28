@@ -11,23 +11,27 @@ This repository is an internal Go module of the Galben node (`galben.org/node/in
 
 ## Network profiles
 
-| Build | Minimum block interval | Genesis issuances | Amount per issuance |
-| --- | ---: | ---: | ---: |
-| Mainnet (default) | 300 s | 10 | 100 GLB |
-| Testnet (`-tags=testnet`) | 10 s | 1,000 | 1 GLB |
+| Build | Minimum block interval | Genesis issuances | Amount per issuance | Serialized block |
+| --- | ---: | ---: | ---: | ---: |
+| Mainnet (default) | 300 s | 10 | 100 GLB | 7,972 bytes |
+| Testnet (`-tags=testnet`) | 10 s | 1,000 | 1 GLB | 41,632 bytes |
 
 Both profiles issue 1,000 GLB. The profile determines the serialized block size and the required timestamp alignment.
 
 ## Creation and startup
 
-The designated network creator calls `CreateGenesisBlock` once at launch. The timestamp must be a multiple of the profile's minimum block interval. Preserve the original serialized block and distribute its expected hash through trusted network configuration.
+The designated network creator calls `CreateGenesisBlock` once at launch. The timestamp must be a multiple of the profile's minimum block interval. The function also requires a nonzero chain ID and a valid signing key. Preserve the original serialized block and distribute its expected hash through trusted network configuration.
+
+The `cmd/genesis` tool in `galben-node` creates and verifies genesis files with this package.
 
 At startup, pass the trusted network configuration and the original bytes to `InitializeGenesisState`. Never regenerate the block at startup or derive the expected hash from the bytes being checked. Use `ValidateGenesisBlock` to validate an already decoded block.
+
+Both functions check the profile, expected hash, timestamp, producer signature, Merkle root and issuances. `InitializeGenesisState` returns the state at height 0, with the complete supply held in the genesis issuances. It returns `ErrGenesis` if the input does not have the exact size for the profile.
 
 ## Requirements
 
 - Go 1.27.4 or later, as specified in `go.mod`.
-- Access to the required Go modules through the module cache or a configured proxy.
+- The module versions pinned in `go.mod`, from the module cache or a configured proxy.
 
 ## Local workspace
 
