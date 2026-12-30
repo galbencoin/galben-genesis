@@ -6,6 +6,7 @@ import (
 	"galben.org/node/internal/transaction"
 )
 
+// Values of the genesis block for the compiled build profile.
 const (
 	// Genesis height and equal issuances in minimum units.
 	Height           = 0

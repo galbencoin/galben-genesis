@@ -1,3 +1,5 @@
+// Creation and validation of the genesis block in both profiles.
+
 package genesis
 
 import (

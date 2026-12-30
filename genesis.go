@@ -1,3 +1,4 @@
+// Package genesis creates the first block of a network and loads its state.
 package genesis
 
 import (
@@ -10,6 +11,7 @@ import (
 	"galben.org/node/internal/transaction"
 )
 
+// ErrGenesis reports missing inputs or bytes of the wrong size.
 var ErrGenesis = errors.New("missing or invalid original genesis")
 
 // CreateGenesisBlock must only be invoked by the designated network creator.
@@ -24,6 +26,8 @@ func CreateGenesisBlock(id block.ChainID, timestamp uint64, key *identity.Privat
 	h := block.Header{Version: block.Version, Timestamp: timestamp, ActivationTimestamp: timestamp, PublicKey: key.PublicKey(), TransactionCount: TransactionCount}
 	ctx := h.Context(id)
 	b := &block.Block{Header: h}
+	// Salts must be unique within the block, and so must the identifiers
+	// derived from them. Draw again in the unlikely event of a collision.
 	salts := make(map[[transaction.GenesisSaltSize]byte]bool)
 	ids := make(map[state.ID]bool)
 	for len(b.Body) < TransactionCount {
@@ -52,12 +56,17 @@ func CreateGenesisBlock(id block.ChainID, timestamp uint64, key *identity.Privat
 	return b, nil
 }
 
+// ValidateGenesisBlock checks a decoded genesis block against the trusted
+// network configuration.
 func ValidateGenesisBlock(cfg protocol.NetworkConfig, b *block.Block) error {
 	_, err := state.Initial(cfg, b)
 	return err
 }
 
+// InitializeGenesisState decodes the original bytes and returns the state at
+// height zero.
 func InitializeGenesisState(cfg protocol.NetworkConfig, raw []byte) (*state.View, error) {
+	// The size is fixed for each profile, so check it before decoding.
 	if len(raw) != BlockSize {
 		return nil, ErrGenesis
 	}
