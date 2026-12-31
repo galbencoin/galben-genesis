@@ -19,6 +19,6 @@ require (
 	galben.org/node/internal/identity v1.0.1-0.20261231110106-9d03cf2b693e
 	galben.org/node/internal/monetary v1.0.1-0.20261230231404-92ba7b7ca69c
 	galben.org/node/internal/protocol v1.0.1-0.20261231110221-a9b93eb49032
-	galben.org/node/internal/state v1.0.1-0.20261231202316-759ca82b29b4
+	galben.org/node/internal/state v1.0.1-0.20261231221334-0685ed7be8ac
 	galben.org/node/internal/transaction v1.0.1-0.20261231110247-a8a1b8781993
 )

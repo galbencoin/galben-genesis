@@ -16,8 +16,8 @@ galben.org/node/internal/poas/pow v1.0.1-0.20261231110121-4976bda9fba9 h1:FBx/WI
 galben.org/node/internal/poas/pow v1.0.1-0.20261231110121-4976bda9fba9/go.mod h1:iJ4Y/TIxbefLW+JwBHYKBzMcHD09Tiztr7dDyT8iuCw=
 galben.org/node/internal/protocol v1.0.1-0.20261231110221-a9b93eb49032 h1:3GE9vdBRqIZgw6EyUxGCe0HC7/NaC7/A8a6aPbryHh4=
 galben.org/node/internal/protocol v1.0.1-0.20261231110221-a9b93eb49032/go.mod h1:HfEzLOK82a0dDr1M91nlZTo4NgzeOX5RndGHbS0yN80=
-galben.org/node/internal/state v1.0.1-0.20261231202316-759ca82b29b4 h1:Rw8yvuiWfMDvKLEUEhmyX462K7mPwPTV6EYQFiJ+oMw=
-galben.org/node/internal/state v1.0.1-0.20261231202316-759ca82b29b4/go.mod h1:cPg7O5BSp2JFNiVftJ1iQagUw+8TMwsoI+LTgRJv80E=
+galben.org/node/internal/state v1.0.1-0.20261231221334-0685ed7be8ac h1:mFDaHLR4r2oT6YiCMYG52zYFLUbrzxOJndpL/OgSgwA=
+galben.org/node/internal/state v1.0.1-0.20261231221334-0685ed7be8ac/go.mod h1:cPg7O5BSp2JFNiVftJ1iQagUw+8TMwsoI+LTgRJv80E=
 galben.org/node/internal/storage v1.0.1-0.20261231175044-2603dbf404f4 h1:B//iqWAWyLMxEIir6Uz7B+7Xq6w55nvLRPlwN3z81IQ=
 galben.org/node/internal/storage v1.0.1-0.20261231175044-2603dbf404f4/go.mod h1:Lt3N24xnbjMSTaFmFS/cZsXAVO7boTi89CdQ230K3jM=
 galben.org/node/internal/storage/memory v1.0.1-0.20261231202128-ff2bad692fc3 h1:p3DaU9eFDa5s+YPHif/I4NqGfCApMcmDbxYfzGw3Li4=
