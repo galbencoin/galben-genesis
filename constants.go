@@ -8,8 +8,7 @@ import (
 
 // Values of the genesis block for the compiled build profile.
 const (
-	// Genesis height and equal issuances in minimum units.
-	Height           = 0
+	// Equal issuances in minimum units.
 	TotalAmount      = monetary.GenesisTotalAmount
 	TransactionCount = monetary.GenesisTransactionCount
 	InitialAmount    = monetary.GenesisInitialAmount

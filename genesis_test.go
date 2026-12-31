@@ -8,6 +8,7 @@ import (
 	"galben.org/node/internal/block"
 	"galben.org/node/internal/identity"
 	"galben.org/node/internal/protocol"
+	"galben.org/node/internal/state"
 )
 
 func TestOriginalGenesis(t *testing.T) {
@@ -32,9 +33,6 @@ func TestOriginalGenesis(t *testing.T) {
 		t.Fatalf("unexpected genesis size: got %d, want %d", len(raw), BlockSize)
 	}
 	cfg := protocol.NetworkConfig{Mode: protocol.CompiledNetworkMode, ChainID: id, GenesisBlockHash: b.Hash, Consensus: protocol.Consensus{BaseDifficulty: 1000, DifficultyGrowthInterval: 105120}}
-	if err := ValidateGenesisBlock(cfg, b); err != nil {
-		t.Fatal(err)
-	}
 	if _, err := InitializeGenesisState(cfg, nil); err == nil {
 		t.Fatal("missing original")
 	}
@@ -62,7 +60,7 @@ func TestOriginalGenesis(t *testing.T) {
 		t.Fatal("invalid signature")
 	}
 	cfg.GenesisBlockHash[0] ^= 1
-	if ValidateGenesisBlock(cfg, b) == nil {
+	if _, err := state.Initial(cfg, b); err == nil {
 		t.Fatal("wrong network")
 	}
 }
@@ -90,7 +88,7 @@ func TestCreateGenesisBlockInvalidArguments(t *testing.T) {
 	}
 }
 
-func TestValidateGenesisBlock(t *testing.T) {
+func TestGenesisBlockRejections(t *testing.T) {
 	sk, err := identity.GenerateKey()
 	if err != nil {
 		t.Fatal(err)
@@ -104,7 +102,7 @@ func TestValidateGenesisBlock(t *testing.T) {
 	t.Run("invalid difficulty", func(t *testing.T) {
 		invalid := cfg
 		invalid.Consensus.BaseDifficulty = 1
-		if ValidateGenesisBlock(invalid, b) == nil {
+		if _, err := state.Initial(invalid, b); err == nil {
 			t.Fatal("accepted invalid difficulty")
 		}
 	})
@@ -134,7 +132,7 @@ func TestValidateGenesisBlock(t *testing.T) {
 			}
 			network := cfg
 			network.GenesisBlockHash = candidate.Hash
-			if err := ValidateGenesisBlock(network, &candidate); err != tc.want {
+			if _, err := state.Initial(network, &candidate); err != tc.want {
 				t.Fatalf("got %v, want %v", err, tc.want)
 			}
 		})

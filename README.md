@@ -24,7 +24,7 @@ The designated network creator calls `CreateGenesisBlock` once at launch. The ti
 
 The `cmd/genesis` tool in `galben-node` creates and verifies genesis files with this package.
 
-At startup, pass the trusted network configuration and the original bytes to `InitializeGenesisState`. Never regenerate the block at startup or derive the expected hash from the bytes being checked. Use `ValidateGenesisBlock` to validate an already decoded block.
+At startup, pass the trusted network configuration and the original bytes to `InitializeGenesisState`. Never regenerate the block at startup or derive the expected hash from the bytes being checked. Use `state.Initial` to validate an already decoded block.
 
 Both functions check the profile, expected hash, timestamp, producer signature, Merkle root and issuances. `InitializeGenesisState` returns the state at height 0, with the complete supply held in the genesis issuances. It returns `ErrGenesis` if the input does not have the exact size for the profile.
 

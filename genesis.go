@@ -56,13 +56,6 @@ func CreateGenesisBlock(id block.ChainID, timestamp uint64, key *identity.Privat
 	return b, nil
 }
 
-// ValidateGenesisBlock checks a decoded genesis block against the trusted
-// network configuration.
-func ValidateGenesisBlock(cfg protocol.NetworkConfig, b *block.Block) error {
-	_, err := state.Initial(cfg, b)
-	return err
-}
-
 // InitializeGenesisState decodes the original bytes and returns the state at
 // height zero.
 func InitializeGenesisState(cfg protocol.NetworkConfig, raw []byte) (*state.View, error) {
